@@ -67,6 +67,21 @@ h1, h2, h3, h4, h5, h6, p, li, label, span, small, strong, em, code,
 }
 [data-testid="stDataFrame"] *, [data-testid="stTable"] * { color: #EAF0F8; }
 hr, [data-testid="stDivider"] { border-color: #2A4468 !important; }
+[data-testid="stPlotlyChart"], [data-testid="stImage"] { border-radius: 10px; }
+[data-testid="stSelectbox"] > div > div,
+[data-testid="stNumberInput"] input,
+[data-testid="stDateInput"] input {
+    background: #12243D !important; color: #EAF0F8 !important;
+    border-color: #2A4468 !important; border-radius: 7px !important;
+}
+[data-testid="stFileUploader"] section {
+    background: #0E1D33 !important; border: 1px dashed #3A5478 !important;
+}
+[data-testid="stDataFrame"] { border: 1px solid #22395A; border-radius: 9px; overflow: hidden; }
+[data-testid="stAlert"] { border-radius: 8px; }
+.stDownloadButton > button:hover, .stButton > button:hover {
+    background: #70E0D2 !important; border-color: #70E0D2 !important;
+}
 
 /* Entry page — restored from the supplied DataSync archive. */
 .access-shell {
