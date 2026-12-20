@@ -103,3 +103,21 @@ Two example CSV datasets are provided in `sample-data/`. They are illustrative d
 ## Project status
 
 This repository represents an educational project. Forecast outputs are assumption-driven scenarios, not investment recommendations or predictions of actual company performance. Check the source code and tests for the exact implemented behaviour; ideas not present in the code should be treated as future work.
+
+
+## Deploy the public Streamlit demo
+
+This repository is configured for Streamlit Community Cloud.
+
+1. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
+2. Select **Create app**.
+3. Choose this repository: `aditya-sharma10/DataSync-Financial-Analytics`.
+4. Select branch: `main`.
+5. Set the main file path to: `streamlit_app/app.py`.
+6. Deploy the app.
+
+The dependency file is `streamlit_app/requirements.txt`. The app loads the bundled CSV files from the repository's `sample-data/` directory, so no local file path or separate upload is required for the initial demo.
+
+The public dashboard opens directly without an employee-code gate. Visitors can explore the bundled sample datasets, upload their own CSV, inspect historical charts, adjust forecast assumptions, and download generated CSVs.
+
+After deployment, copy the public `.streamlit.app` URL and use it in the portfolio site's DataSync demo configuration. A local address such as `http://localhost:8501/` is only accessible from the computer running Streamlit and is not a public demo URL.
