@@ -4,7 +4,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+### Java IDEs ###
 .apt_generated
 .classpath
 .factorypath
@@ -12,14 +12,10 @@ target/
 .settings
 .springBeans
 .sts4-cache
-
-### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
-
-### NetBeans ###
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -28,9 +24,19 @@ target/
 build/
 !**/src/main/**/build/
 !**/src/test/**/build/
-
-### VS Code ###
 .vscode/
+
+### Python ###
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+### Streamlit local data ###
+streamlit_app/users.json
+streamlit_app/.streamlit/secrets.toml
 
 ### Frontend ###
 frontend/node_modules/
