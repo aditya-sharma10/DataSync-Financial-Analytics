@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -12,17 +11,21 @@ from analysis import (
     prepare_financial_data,
 )
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+SAMPLE_FILES = {
+    "Sample Financial Model": BASE_DIR / "sample-data" / "Sample_Financial_Model.csv",
+    "HUL Sample Model": BASE_DIR / "sample-data" / "HUL_Model_Sample.csv",
+}
+
 st.set_page_config(
     page_title="DataSync Financial Analytics",
     page_icon="📊",
     layout="wide",
 )
 
-# Keep the dashboard visually consistent with the branded DataSync workspace.
 st.markdown(
     """
     <style>
-    :root { color-scheme: dark; }
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
         background: #0B1220;
         color: #F4F7FB;
@@ -44,75 +47,18 @@ st.markdown(
     }
     .brand-banner h1 { color: #FFFFFF; margin: 0; font-size: 34px; }
     .brand-banner p { color: #DCE8F8; margin: 6px 0 0; }
-    .access-card {
-        max-width: 650px;
-        margin: 8vh auto 0;
-        padding: 30px;
-        border-radius: 16px;
-        border: 1px solid #3B527D;
-        background: linear-gradient(145deg, #222A69, #15566A);
-        box-shadow: 0 16px 44px rgba(0,0,0,.28);
-    }
-    div[data-testid="stForm"] {
+    .demo-note {
+        color: #DCE8F8;
         background: #142137;
         border: 1px solid #2F496A;
-        border-radius: 0 0 16px 16px;
-        padding: 24px 30px;
-    }
-    div[data-testid="stForm"] label { color: #E8EFF8; }
-    div[data-testid="stForm"] input, div[data-testid="stForm"] textarea {
-        background: #0E1A2B;
-        color: #FFFFFF;
-    }
-    div[data-testid="stForm"] button {
-        background: #49C8B7;
-        color: #071A25;
-        border-radius: 8px;
-        min-height: 44px;
-        font-weight: 700;
+        padding: 12px 16px;
+        border-radius: 10px;
+        margin-bottom: 18px;
     }
     </style>
     """,
     unsafe_allow_html=True,
 )
-
-if "access_details" not in st.session_state:
-    st.session_state.access_details = None
-
-if not st.session_state.access_details:
-    st.markdown(
-        """
-        <div class="access-card">
-            <p style="text-align:center;letter-spacing:2px;font-size:11px;font-weight:700;color:#C9D8F2">
-                FINANCIAL ANALYTICS WORKSPACE
-            </p>
-            <h1 style="text-align:center;color:white;margin:0">DataSync</h1>
-            <p style="text-align:center;color:#E0E9F8">
-                Financial Analytics &amp; Performance Intelligence
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    with st.form("access_details_form"):
-        visitor_name = st.text_input("Name", placeholder="Enter your name")
-        employee_code = st.text_input("Employee Code", placeholder="Enter your employee code")
-        reason = st.text_area("Reason", placeholder="Why do you need access?", height=100)
-        submitted = st.form_submit_button("Continue", use_container_width=True)
-
-    if submitted:
-        if not visitor_name.strip() or not employee_code.strip() or not reason.strip():
-            st.error("Please complete all three fields.")
-        else:
-            st.session_state.access_details = {
-                "name": visitor_name.strip(),
-                "employee_code": employee_code.strip(),
-                "reason": reason.strip(),
-            }
-            st.rerun()
-    st.stop()
-
-user = st.session_state.access_details
 
 st.markdown(
     """
@@ -123,30 +69,45 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-st.caption(
-    f"Access session: **{user['name']}** · Employee code: **{user['employee_code']}**"
+st.markdown(
+    """
+    <div class="demo-note">
+        Public portfolio demo · Explore the included financial datasets, upload a CSV,
+        compare historical performance, and adjust forecast assumptions.
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
-if st.sidebar.button("Exit dashboard", use_container_width=True):
-    st.session_state.access_details = None
-    st.rerun()
 
 st.sidebar.header("Data source")
-sample_path = (
-    Path(__file__).resolve().parent.parent
-    / "sample-data"
-    / "Sample_Financial_Model.csv"
-)
-sample_data = pd.read_csv(sample_path) if sample_path.exists() else None
-uploaded_file = st.sidebar.file_uploader(
-    "Upload financial CSV",
-    type=["csv"],
-    help="Required columns: Period, Revenue, EBITDA, CapEx",
+source_mode = st.sidebar.radio(
+    "Choose a dataset",
+    ["Sample dataset", "Upload your own CSV"],
+    index=0,
 )
 
-if uploaded_file is not None:
+if source_mode == "Sample dataset":
+    sample_choice = st.sidebar.selectbox(
+        "Sample financial data",
+        list(SAMPLE_FILES.keys()),
+    )
+    sample_path = SAMPLE_FILES[sample_choice]
+    if not sample_path.exists():
+        st.error(f"The selected sample dataset was not found: {sample_path.name}")
+        st.stop()
+    raw_data = pd.read_csv(sample_path)
+    source_label = sample_choice
+else:
+    uploaded_file = st.sidebar.file_uploader(
+        "Upload financial CSV",
+        type=["csv"],
+        help="Required columns: Period, Revenue, EBITDA, CapEx",
+    )
+    if uploaded_file is None:
+        st.info("Upload a CSV to explore your own financial data. Required columns: Period, Revenue, EBITDA, CapEx.")
+        st.stop()
     try:
-        raw_bytes = uploaded_file.getvalue()
-        raw_data, validation_summary = analyze_csv(raw_bytes)
+        raw_data, validation_summary = analyze_csv(uploaded_file.getvalue())
         st.sidebar.success(
             f"Validated {validation_summary['records']} financial records."
         )
@@ -154,13 +115,6 @@ if uploaded_file is not None:
     except Exception as error:
         st.error(f"Could not read the uploaded CSV: {error}")
         st.stop()
-elif sample_data is not None:
-    raw_data = sample_data.copy()
-    source_label = "Included sample financial data"
-    st.sidebar.info("Using the included sample dataset.")
-else:
-    st.error("No CSV uploaded and the sample dataset is missing.")
-    st.stop()
 
 try:
     data = prepare_financial_data(raw_data)
