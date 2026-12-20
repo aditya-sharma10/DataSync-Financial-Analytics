@@ -16,22 +16,22 @@ st.markdown("""
 <style>
 :root { color-scheme: dark; }
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-    background: #0B1220 !important;
+    background: #060F1D !important;
     color: #F4F7FB !important;
 }
-[data-testid="stHeader"] { background: #0B1220 !important; }
+[data-testid="stHeader"] { background: #060F1D !important; }
 .block-container { max-width: 1440px; padding-top: 2rem; padding-bottom: 3rem; }
 h1, h2, h3, h4, h5, h6, p, li, label, span, small, strong, em, code,
 [data-testid="stMarkdownContainer"] { color: #EAF0F8; }
 [data-testid="stCaptionContainer"] { color: #AFC0D5 !important; }
 [data-testid="stSidebar"] {
-    background: #111D30 !important;
-    border-right: 1px solid #263852;
+    background: #0E1D33 !important;
+    border-right: 1px solid #22395A;
 }
 [data-testid="stSidebar"] * { color: #E4ECF7 !important; }
 [data-testid="stMetric"] {
-    background: #17263D !important;
-    border: 1px solid #2B4261 !important;
+    background: #12243D !important;
+    border: 1px solid #2A4468 !important;
     border-radius: 12px !important;
     padding: 17px 18px !important;
     box-shadow: 0 8px 22px rgba(0,0,0,.14);
@@ -41,32 +41,32 @@ h1, h2, h3, h4, h5, h6, p, li, label, span, small, strong, em, code,
     color: #FFFFFF !important; font-weight: 650 !important;
 }
 .stTabs [data-baseweb="tab-list"] {
-    background: #111D30; border-bottom: 1px solid #2B4261; gap: 8px;
+    background: #0E1D33; border-bottom: 1px solid #2A4468; gap: 8px;
 }
 .stTabs [data-baseweb="tab"] {
     color: #B9C9DD !important; background: transparent !important;
     border-radius: 7px 7px 0 0; padding: 12px 16px;
 }
 .stTabs [aria-selected="true"] {
-    color: #FFFFFF !important; border-bottom: 3px solid #48C7B7 !important;
+    color: #FFFFFF !important; border-bottom: 3px solid #4FD1C2 !important;
 }
 .stButton > button, .stDownloadButton > button {
-    background: #48C7B7 !important; color: #071A25 !important;
-    border: 1px solid #48C7B7 !important; border-radius: 7px !important;
+    background: #4FD1C2 !important; color: #071A25 !important;
+    border: 1px solid #4FD1C2 !important; border-radius: 7px !important;
     font-weight: 650 !important; min-height: 40px;
 }
 .stTextInput label, .stTextArea label, .stFileUploader label {
     color: #E4ECF7 !important; font-weight: 600 !important;
 }
 .stTextInput input, .stTextArea textarea {
-    background: #17263D !important; color: #F5F7FA !important;
-    border: 1px solid #3B5575 !important; border-radius: 7px !important;
+    background: #12243D !important; color: #F5F7FA !important;
+    border: 1px solid #3A5478 !important; border-radius: 7px !important;
 }
 [data-testid="stDataFrame"], [data-testid="stTable"] {
     background: #142137 !important; color: #F4F7FB !important;
 }
 [data-testid="stDataFrame"] *, [data-testid="stTable"] * { color: #EAF0F8; }
-hr, [data-testid="stDivider"] { border-color: #2B4261 !important; }
+hr, [data-testid="stDivider"] { border-color: #2A4468 !important; }
 
 /* Entry page — restored from the supplied DataSync archive. */
 .access-shell {
@@ -90,11 +90,11 @@ hr, [data-testid="stDivider"] { border-color: #2B4261 !important; }
 }
 .access-rule {
     width: 58px; height: 4px;
-    background: linear-gradient(90deg, #55C7F3, #49D6B5);
+    background: linear-gradient(90deg, #55C7F3, #D4A853);
     border-radius: 5px; margin: 20px auto 0;
 }
 div[data-testid="stForm"] {
-    background: #142137 !important; border: 1px solid #2F496A !important;
+    background: #142137 !important; border: 1px solid #2A4468 !important;
     border-top: 0 !important; border-radius: 0 0 16px 16px !important;
     padding: 26px 40px 32px !important; max-width: 650px;
     margin: 0 auto !important; box-shadow: 0 18px 48px rgba(0,0,0,.28);
@@ -102,13 +102,13 @@ div[data-testid="stForm"] {
 div[data-testid="stForm"] label { color: #E8EFF8 !important; }
 div[data-testid="stForm"] input, div[data-testid="stForm"] textarea {
     background: #0E1A2B !important; color: #FFFFFF !important;
-    border: 1px solid #405B7D !important;
+    border: 1px solid #3A5478 !important;
 }
 div[data-testid="stForm"] input::placeholder,
 div[data-testid="stForm"] textarea::placeholder { color: #9EB1C9 !important; }
 div[data-testid="stForm"] button {
-    background: #49C8B7 !important; color: #071A25 !important;
-    border: 1px solid #49C8B7 !important; border-radius: 8px !important;
+    background: #4FD1C2 !important; color: #071A25 !important;
+    border: 1px solid #4FD1C2 !important; border-radius: 8px !important;
     min-height: 46px; font-weight: 700 !important;
 }
 @media (max-width: 700px) {
@@ -120,7 +120,7 @@ div[data-testid="stForm"] button {
 """, unsafe_allow_html=True)
 
 plt.rcParams.update({
-    "axes.prop_cycle": plt.cycler(color=["#55C7F3", "#49D6B5", "#F5B85B", "#A995F7", "#F28F9B"]),
+    "axes.prop_cycle": plt.cycler(color=["#55C7F3", "#D4A853", "#F5B85B", "#A995F7", "#F28F9B"]),
     "figure.facecolor": "#142137",
     "axes.facecolor": "#142137",
     "axes.edgecolor": "#526985",
@@ -128,7 +128,12 @@ plt.rcParams.update({
     "xtick.color": "#C7D5E7",
     "ytick.color": "#C7D5E7",
     "text.color": "#F4F7FB",
-    "grid.color": "#334A68",
+    "grid.color": "#29415F",
+    "axes.titlecolor": "#EAF0F8",
+    "axes.axisbelow": True,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "savefig.facecolor": "#0E1D33",
 })
 
 # Entry form from the supplied project ZIP.
@@ -280,7 +285,7 @@ with overview_tab:
     with left:
         st.markdown("#### EBITDA margin by year")
         fig, ax = plt.subplots(figsize=(7, 4))
-        ax.bar(data["Period"], data["EBITDA Margin"])
+        ax.bar(data["Period"], data["EBITDA Margin"], color="#4FD1C2", width=0.68)
         ax.set_ylabel("EBITDA margin (%)")
         ax.grid(axis="y", alpha=0.25)
         plt.xticks(rotation=35, ha="right")
@@ -290,7 +295,7 @@ with overview_tab:
     with right:
         st.markdown("#### Capital expenditure by year")
         fig, ax = plt.subplots(figsize=(7, 4))
-        ax.bar(data["Period"], data["CapEx"])
+        ax.bar(data["Period"], data["CapEx"], color="#D4A853", width=0.68)
         ax.set_ylabel("CapEx")
         ax.grid(axis="y", alpha=0.25)
         plt.xticks(rotation=35, ha="right")
@@ -307,7 +312,7 @@ with trends_tab:
         st.markdown("#### 1. Revenue growth")
         fig, ax = plt.subplots(figsize=(7, 4))
         growth_data = data.dropna(subset=["Revenue Growth"])
-        ax.bar(growth_data["Period"], growth_data["Revenue Growth"])
+        ax.bar(growth_data["Period"], growth_data["Revenue Growth"], color="#4FD1C2", width=0.68)
         ax.axhline(0, linewidth=1)
         ax.set_ylabel("Growth (%)")
         ax.grid(axis="y", alpha=0.25)
@@ -319,7 +324,7 @@ with trends_tab:
     with right:
         st.markdown("#### 2. CapEx as a percentage of revenue")
         fig, ax = plt.subplots(figsize=(7, 4))
-        ax.plot(data["Period"], data["CapEx % Revenue"], marker="o", linewidth=2)
+        ax.plot(data["Period"], data["CapEx % Revenue"], marker="o", linewidth=2.5, color="#D4A853")
         ax.set_ylabel("CapEx / Revenue (%)")
         ax.grid(alpha=0.25)
         plt.xticks(rotation=35, ha="right")
@@ -369,7 +374,7 @@ with trends_tab:
 
     st.markdown("#### 5. Revenue vs EBITDA relationship")
     fig, ax = plt.subplots(figsize=(8, 4))
-    ax.scatter(data["Revenue"], data["EBITDA"], s=65)
+    ax.scatter(data["Revenue"], data["EBITDA"], s=65, color="#4FD1C2", edgecolors="#D4A853", linewidths=0.8)
     for _, row in data.iterrows():
         ax.annotate(row["Period"], (row["Revenue"], row["EBITDA"]), fontsize=8, alpha=0.8)
     ax.set_xlabel("Revenue")
@@ -402,7 +407,7 @@ with forecast_tab:
         history = data[["Period", "Revenue"]].copy()
         combined = pd.concat([history, forecast[["Period", "Revenue"]]], ignore_index=True)
         fig, ax = plt.subplots(figsize=(10, 4))
-        ax.plot(combined["Period"], combined["Revenue"], marker="o", linewidth=2.5)
+        ax.plot(combined["Period"], combined["Revenue"], marker="o", linewidth=2.5, color="#4FD1C2")
         ax.axvline(len(history) - 0.5, linestyle="--", alpha=0.6, label="Forecast starts")
         ax.set_ylabel("Revenue")
         ax.legend()
